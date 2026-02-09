@@ -8,38 +8,18 @@
 body{
     margin:0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#1a1a1a,#2b2b2b);
     color:white;
     text-align:center;
     overflow:hidden;
+    background: linear-gradient(-45deg, #0f0f0f, #1a1a1a, #141414, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
 }
 
-/* loading screen */
-#loading{
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:black;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    font-size:22px;
-    z-index:9999;
-}
-
-.loader{
-    border:5px solid #333;
-    border-top:5px solid #ff4d6d;
-    border-radius:50%;
-    width:50px;
-    height:50px;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin{
-    0%{transform:rotate(0deg);}
-    100%{transform:rotate(360deg);}
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
 .card{
@@ -48,7 +28,22 @@ body{
     margin:120px auto;
     padding:30px;
     border-radius:20px;
-    box-shadow:0 0 25px rgba(255,0,100,0.4);
+    box-shadow:0 0 40px rgba(255,0,100,0.4);
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 5px #ff4d6d;}
+    to{text-shadow:0 0 20px #ff4d6d;}
 }
 
 button{
@@ -64,12 +59,12 @@ button{
 #yesBtn{
     background:#ff4d6d;
     color:white;
-    box-shadow:0 0 15px #ff4d6d;
+    box-shadow:0 0 20px #ff4d6d;
 }
 
 #yesBtn:hover{
-    transform:scale(1.1);
-    box-shadow:0 0 30px #ff4d6d;
+    transform:scale(1.15);
+    box-shadow:0 0 35px #ff4d6d;
 }
 
 #noBtn{
@@ -83,25 +78,36 @@ button{
     margin-top:20px;
     display:none;
 }
+
+/* floating particles */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#ff4d6d;
+    border-radius:50%;
+    opacity:0.5;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
 </style>
 </head>
 
 <body>
 
-<!-- loading screen -->
-<div id="loading">
-    <div class="loader"></div>
-    <p>Loading Bangali Server...</p>
-</div>
+<!-- floating particles -->
+<div class="particle" style="left:10%;animation-delay:0s;"></div>
+<div class="particle" style="left:30%;animation-delay:2s;"></div>
+<div class="particle" style="left:50%;animation-delay:4s;"></div>
+<div class="particle" style="left:70%;animation-delay:1s;"></div>
+<div class="particle" style="left:85%;animation-delay:3s;"></div>
 
-<!-- music -->
-<audio id="bgmusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
+<div class="card">
 
-<div class="card" id="mainContent" style="display:none;">
-
-<!-- your logo -->
 <img src="logo.png" width="110"><br><br>
 
 <h1>👑 Is BANGALI the best server? 🔥</h1>
@@ -115,31 +121,26 @@ button{
 
 </div>
 
+<audio id="bgmusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-/* fake loading */
-setTimeout(()=>{
-    document.getElementById("loading").style.display="none";
-    document.getElementById("mainContent").style.display="block";
-
-    // start music after interaction requirement workaround
-    document.body.addEventListener("click", ()=>{
-        document.getElementById("bgmusic").play();
-    }, { once:true });
-
-},3000);
-
 const noBtn = document.getElementById("noBtn");
 const yesBtn = document.getElementById("yesBtn");
 const message = document.getElementById("message");
+const music = document.getElementById("bgmusic");
 
-/* runaway no button */
-noBtn.addEventListener("mouseover", () => {
-    const x = Math.random() * 400 - 200;
-    const y = Math.random() * 200 - 100;
-    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+document.addEventListener("click", function(){
+    music.play();
 });
 
-/* yes click */
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random()*300-150;
+    const y = Math.random()*200-100;
+    noBtn.style.transform = `translate(${x}px,${y}px)`;
+});
+
 yesBtn.addEventListener("click", () => {
     message.style.display = "block";
 });
